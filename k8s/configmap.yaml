@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ecommerce-config
+  namespace: ecommerce
+data:
+  SERVER_PORT: "8080"
+  DB_HOST: "ecommerce-postgres"
+  DB_PORT: "5432"
+  DB_NAME: "ecommerce"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "ecommerce-kafka:9092"
+  REDIS_HOST: "ecommerce-redis"
+  REDIS_PORT: "6379"
+  CORS_ALLOWED_ORIGINS: "https://app.example.com"
+  PAYMENT_PROVIDER_MODE: "mock"
+  LOG_LEVEL: "INFO"
+  SPRING_PROFILES_ACTIVE: "k8s"
