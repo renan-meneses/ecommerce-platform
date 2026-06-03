@@ -104,7 +104,8 @@ class OrderServiceTest {
         verify(orderRepository).save(orderCaptor.capture());
         Order savedOrder = orderCaptor.getValue();
         assertEquals(OrderStatus.PAYMENT_PENDING, savedOrder.getStatus());
-        assertEquals(2, savedOrder.getItems().size());
+        assertEquals(1, savedOrder.getItems().size());
+        assertEquals(2, savedOrder.getItems().get(0).getQuantity());
         assertEquals(BigDecimal.valueOf(59.98), savedOrder.getTotalAmount());
 
         verify(cartService).markCartCompleted(any(Cart.class));

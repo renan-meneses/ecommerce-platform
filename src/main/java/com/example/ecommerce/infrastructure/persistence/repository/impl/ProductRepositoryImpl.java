@@ -3,10 +3,14 @@ package com.example.ecommerce.infrastructure.persistence.repository.impl;
 import com.example.ecommerce.domain.model.Product;
 import com.example.ecommerce.domain.repository.ProductRepository;
 import com.example.ecommerce.domain.specification.ProductSpecification;
+import com.example.ecommerce.infrastructure.persistence.entity.ProductEntity;
 import com.example.ecommerce.infrastructure.persistence.mapper.EntityMapper;
 import com.example.ecommerce.infrastructure.persistence.repository.SpringDataProductRepository;
+import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,13 +42,27 @@ public class ProductRepositoryImpl implements ProductRepository {
 
     @Override
     public List<Product> findBySpecification(ProductSpecification spec) {
-        return springRepository.search(
-                spec.getName(),
-                spec.getCategory(),
-                spec.getMinPrice(),
-                spec.getMaxPrice(),
-                spec.getActive()
-        ).stream().map(mapper::toDomain).toList();
+        Specification<ProductEntity> jpaSpec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (spec.getName() != null && !spec.getName().isBlank()) {
+                predicates.add(cb.like(cb.lower(root.get("name")),
+                        "%" + spec.getName().toLowerCase() + "%"));
+            }
+            if (spec.getCategory() != null && !spec.getCategory().isBlank()) {
+                predicates.add(cb.equal(root.get("category"), spec.getCategory()));
+            }
+            if (spec.getMinPrice() != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("price"), spec.getMinPrice()));
+            }
+            if (spec.getMaxPrice() != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("price"), spec.getMaxPrice()));
+            }
+            if (spec.getActive() != null) {
+                predicates.add(cb.equal(root.get("active"), spec.getActive()));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+        return springRepository.findAll(jpaSpec).stream().map(mapper::toDomain).toList();
     }
 
     @Override

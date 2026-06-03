@@ -1,5 +1,6 @@
 package com.example.ecommerce.domain.model;
 
+import com.example.ecommerce.domain.exception.InsufficientStockException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;

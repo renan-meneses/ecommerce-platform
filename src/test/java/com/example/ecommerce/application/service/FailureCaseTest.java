@@ -107,16 +107,17 @@ class FailureCaseTest {
 
     @Test
     void shouldThrowInsufficientStockWhenProductNotAvailable() {
-        Product inactiveProduct = new Product("Inactive", "Desc", BigDecimal.TEN, 10, "GEN");
-        inactiveProduct.setId(productId);
-        inactiveProduct.setActive(false);
+        Product product = new Product("Active", "Desc", BigDecimal.TEN, 10, "GEN");
+        product.setId(productId);
 
         Cart cart = new Cart(userId);
         cart.setId(1L);
-        cart.addItem(inactiveProduct, 1);
+        cart.addItem(product, 1);
+
+        product.setActive(false);
 
         when(cartService.getActiveCartEntity(userId)).thenReturn(cart);
-        when(productRepository.findById(productId)).thenReturn(Optional.of(inactiveProduct));
+        when(productRepository.findById(productId)).thenReturn(Optional.of(product));
 
         CheckoutRequest request = new CheckoutRequest(PaymentMethod.CREDIT_CARD, null);
 

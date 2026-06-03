@@ -95,6 +95,12 @@ spring:
     virtual:
       enabled: true
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${auth0.issuer-uri}
+
 auth0:
   domain: ${AUTH0_DOMAIN:your-auth0-domain}
   audience: ${AUTH0_AUDIENCE:your-auth0-api-audience}

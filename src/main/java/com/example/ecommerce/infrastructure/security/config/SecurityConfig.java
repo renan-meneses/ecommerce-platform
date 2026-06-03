@@ -47,7 +47,6 @@ public class SecurityConfig {
                 )
             )
             .headers(headers -> headers
-                .xssProtection(xss -> xss.enable(true))
                 .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'self'"))
                 .frameOptions(frame -> frame.deny())
                 .cacheControl(cache -> cache.disable())

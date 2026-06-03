@@ -54,7 +54,9 @@ public class Review {
 
     private String sanitizeComment(String comment) {
         if (comment == null) return null;
-        return comment.replaceAll("<[^>]*>", "").trim();
+        String result = comment.replaceAll("(?si)<script[^>]*>.*?</script>", "");
+        result = result.replaceAll("<[^>]*>", "").trim();
+        return result;
     }
 
     @Override

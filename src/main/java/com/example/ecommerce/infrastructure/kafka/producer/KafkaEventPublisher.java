@@ -2,6 +2,7 @@ package com.example.ecommerce.infrastructure.kafka.producer;
 
 import com.example.ecommerce.application.port.out.EventPublisher;
 import com.example.ecommerce.domain.event.DomainEvent;
+import com.example.ecommerce.infrastructure.kafka.config.KafkaTopics;
 import com.example.ecommerce.infrastructure.kafka.event.*;
 import com.example.ecommerce.infrastructure.outbox.OutboxService;
 import com.fasterxml.jackson.core.JsonProcessingException;
